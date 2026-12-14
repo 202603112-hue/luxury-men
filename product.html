@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1524'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='15' fill='%23e9e4d8' text-anchor='middle'%3ELM%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>القطعة · LUXURY MEN</title>
+<meta name="description" content="تفاصيل القطعة، المقاسات المتاحة، والطلب على واتساب." />
+<meta name="theme-color" content="#0b1524" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Archivo:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr__in">
+    <a class="wordmark" href="index.html">LUXURY MEN</a>
+    <nav class="nav">
+      <a href="index.html#collection">المجموعة</a>
+      <a href="about.html">البراند</a>
+      <a href="contact.html">التواصل</a>
+    </nav>
+    <div class="hdr__tools">
+      <a class="iconbtn" data-wa href="#">واتساب</a>
+      <button class="iconbtn hdr__menu-btn" type="button" data-menu-open aria-expanded="false">القائمة</button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" role="dialog" aria-label="القائمة">
+  <button class="menu__close" type="button" data-menu-close>إغلاق</button>
+  <nav class="menu__list">
+    <a href="index.html#collection">المجموعة</a>
+    <a href="about.html">البراند</a>
+    <a href="contact.html">التواصل</a>
+  </nav>
+  <div class="menu__foot">
+    <a data-instagram href="#" target="_blank" rel="noopener">إنستجرام</a>
+    <a data-wa href="#" target="_blank" rel="noopener">واتساب</a>
+  </div>
+</div>
+
+<main class="pdp" data-product>
+
+  <div class="pdp__body">
+
+    <div class="gallery">
+      <div class="gallery__track" data-gallery-track></div>
+      <span class="gallery__count" data-gallery-count></span>
+      <div class="gallery__dots" data-gallery-dots></div>
+    </div>
+
+    <div class="pdp__info">
+      <nav class="pdp__crumb">
+        <a href="index.html">الرئيسية</a>
+        <span>/</span>
+        <a href="index.html#collection" data-category></a>
+      </nav>
+
+      <h1 class="pdp__title" data-name></h1>
+      <span class="pdp__latin latin" data-latin></span>
+      <span class="pdp__price" data-price></span>
+      <p class="pdp__desc" data-desc></p>
+
+      <div class="pdp__labelrow">
+        <span class="pdp__label">المقاس</span>
+        <span class="pdp__hint" data-size-hint>اختار المقاس الأول</span>
+      </div>
+      <div class="sizes" data-sizes></div>
+
+      <div class="pdp__actions">
+        <a class="btn btn--solid btn--wide" data-order href="#" target="_blank" rel="noopener">اطلب على واتساب</a>
+      </div>
+
+      <p class="pdp__meta">الطلب بيتم على واتساب: بنأكد المقاس والتفاصيل قبل الشحن. الشحن لكل محافظات مصر.</p>
+
+      <div class="acc">
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">
+            <span>التفاصيل</span>
+            <span class="acc__sign" aria-hidden="true"></span>
+          </button>
+          <div class="acc__panel">
+            <div class="acc__inner"><div data-acc-details></div></div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">
+            <span>العناية</span>
+            <span class="acc__sign" aria-hidden="true"></span>
+          </button>
+          <div class="acc__panel">
+            <div class="acc__inner"><p class="acc__content" data-acc-care></p></div>
+          </div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__btn" type="button" aria-expanded="false">
+            <span>الشحن والاستبدال</span>
+            <span class="acc__sign" aria-hidden="true"></span>
+          </button>
+          <div class="acc__panel">
+            <div class="acc__inner"><p class="acc__content" data-acc-shipping></p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="buybar">
+    <div class="buybar__price">
+      <b data-buybar-price></b>
+      <span class="buybar__size" data-buybar-size>اختار المقاس</span>
+    </div>
+    <a class="btn btn--solid" data-order href="#">اطلب على واتساب</a>
+  </div>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-head__titles">
+          <span class="latin">More</span>
+          <h2 class="h2 h2--sm">قطع تانية</h2>
+        </div>
+        <a class="link-more" href="index.html#collection">كل المجموعة</a>
+      </div>
+      <div class="grid" data-related></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__col">
+        <span class="wordmark">LUXURY MEN</span>
+        <p class="ftr__note" data-tagline></p>
+      </div>
+      <div class="ftr__col">
+        <span class="latin">Shop</span>
+        <div class="ftr__links">
+          <a href="index.html#collection">المجموعة</a>
+          <a href="about.html">البراند</a>
+          <a href="contact.html">التواصل</a>
+        </div>
+      </div>
+      <div class="ftr__col">
+        <span class="latin">Contact</span>
+        <div class="ftr__links">
+          <a data-wa href="#">واتساب</a>
+          <a data-instagram href="#" target="_blank" rel="noopener">إنستجرام</a>
+          <span data-city></span>
+        </div>
+      </div>
+    </div>
+    <div class="ftr__base">
+      <span class="latin">© 2026 LUXURY MEN</span>
+      <span data-demo></span>
+    </div>
+  </div>
+</footer>
+
+<script src="data/images.js"></script>
+<script src="data/img-01.js"></script>
+<script src="data/img-02.js"></script>
+<script src="data/img-03.js"></script>
+<script src="data/img-04.js"></script>
+<script src="data/img-05.js"></script>
+<script src="data/img-06.js"></script>
+<script src="data/img-07.js"></script>
+<script src="data/img-08.js"></script>
+<script src="data/img-09.js"></script>
+<script src="data/img-10.js"></script>
+<script src="data/img-11.js"></script>
+<script src="data/img-12.js"></script>
+<script src="data/img-13.js"></script>
+<script src="data/img-14.js"></script>
+<script src="data/img-15.js"></script>
+<script src="data/img-16.js"></script>
+<script src="data/img-17.js"></script>
+<script src="data/img-18.js"></script>
+<script src="data/img-19.js"></script>
+<script src="data/store.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
