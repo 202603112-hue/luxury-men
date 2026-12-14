@@ -919,3 +919,40 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* صفحة بتبدأ تحت الهيدر الثابت */
 .page { padding-top: var(--hdr-h); }
+
+/* ------------------------------ زر الطلب قبل ما رقم واتساب البراند يتحدد */
+.btn.is-off,
+.btn.is-off:hover,
+a.is-off,
+a.is-off:hover {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--bone-dim);
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.btn--solid.is-off,
+.btn--solid.is-off:hover {
+  background: transparent;
+  border-style: dashed;
+  color: var(--bone-dim);
+}
+
+.iconbtn.is-off,
+.ftr a.is-off,
+.crow__v.is-off {
+  color: var(--muted);
+  border-bottom-color: transparent;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.wa-note {
+  font-size: 11.5px;
+  line-height: 1.9;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.hero__cta .wa-note { flex-basis: 100%; }
