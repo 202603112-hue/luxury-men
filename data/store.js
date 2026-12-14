@@ -21,6 +21,14 @@
 const WHATSAPP_NUMBER = "201000000000";
 /* ========================================================================== */
 
+/* الرقم المؤقت بتاع الديمو: طول ما WHATSAPP_NUMBER لسه هو، زر الطلب بيظهر
+   غير مفعّل وبيكتب للزائر إن الطلب هيتفعّل أول ما الرقم الحقيقي يتحدد.
+   أول ما تحط الرقم الحقيقي فوق، الزر بيتفعّل لوحده — مش محتاج تلمس السطر ده. */
+const DEMO_PLACEHOLDER_NUMBER = "201000000000";
+function digitsOf(v) { return String(v || "").replace(/\D/g, ""); }
+const ORDERING_OPEN = digitsOf(WHATSAPP_NUMBER).length >= 10 &&
+  digitsOf(WHATSAPP_NUMBER) !== DEMO_PLACEHOLDER_NUMBER;
+
 
 /* نص العناية الافتراضي — بيتغيّر مرة واحدة وهنا بس */
 const CARE_NOTE = "تعليمات الغسيل والعناية بتوصل مع القطعة، وأي سؤال عن الخامة بنجاوب عليه على واتساب.";
@@ -33,6 +41,8 @@ window.STORE = {
     city: "القاهرة",
     tagline: "قَصّات مستقيمة، ألوان هادية، وأعداد محدودة.",
     whatsapp: WHATSAPP_NUMBER,
+    orderingOpen: ORDERING_OPEN,          // بيتحسب لوحده من الرقم فوق
+    orderClosedNote: "الطلب على واتساب هيتفعّل أول ما نضيف رقم البراند الحقيقي.",
     instagram: "https://www.instagram.com/luxury_men_eg/",
     currency: "ج.م",
     shipping: "الشحن لكل محافظات مصر خلال ٢ لـ ٤ أيام عمل. الاستبدال خلال ١٤ يوم بشرط إن القطعة ما اتلبستش.",
