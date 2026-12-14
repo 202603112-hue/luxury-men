@@ -35,6 +35,25 @@
       '<span class="price__cur">' + (S.brand.currency || "ج.م") + "</span>";
   }
 
+  var orderingOpen = !S.brand || S.brand.orderingOpen !== false;
+
+  /* زر الطلب قبل ما رقم البراند يتحدد: بيتشال منه اللينك وبيبان غير مفعّل */
+  function closeOrderLink(node) {
+    node.removeAttribute("href");
+    node.removeAttribute("target");
+    node.removeAttribute("rel");
+    node.setAttribute("aria-disabled", "true");
+    node.classList.add("is-off");
+  }
+
+  function addOrderNote(host) {
+    if (!host || host.querySelector(".wa-note")) return;
+    var p = document.createElement("p");
+    p.className = "wa-note";
+    p.textContent = (S.brand && S.brand.orderClosedNote) || "";
+    host.appendChild(p);
+  }
+
   function digits(num) {
     return String(num || "").replace(/\D/g, "");
   }
@@ -229,7 +248,7 @@
           var bar = pdp.querySelector("[data-buybar-size]");
           if (bar) bar.textContent = "المقاس: " + size;
           var waBtn = pdp.querySelector("[data-order]");
-          if (waBtn) waBtn.setAttribute("href", waUrl(orderText(product, size)));
+          if (waBtn && orderingOpen) waBtn.setAttribute("href", waUrl(orderText(product, size)));
         });
         sizesWrap.appendChild(b);
       });
@@ -237,6 +256,7 @@
       /* زر الواتساب */
       var orderBtn = pdp.querySelector("[data-order]");
       orderBtn.addEventListener("click", function (e) {
+        if (!orderingOpen) { e.preventDefault(); return; }
         if (!selected) {
           e.preventDefault();
           sizesWrap.classList.add("is-warn");
@@ -289,7 +309,7 @@
         };
         toggleBar();
         window.addEventListener("scroll", toggleBar, { passive: true });
-        buybar.querySelector("[data-order]").setAttribute("href", waUrl(orderText(product, "—")));
+        if (orderingOpen) buybar.querySelector("[data-order]").setAttribute("href", waUrl(orderText(product, "—")));
         buybar.querySelector("[data-order]").addEventListener("click", function (e) {
           if (!selected) {
             e.preventDefault();
@@ -338,6 +358,7 @@
 
   /* ------------------------------------------------------ روابط الواتساب العامة */
   document.querySelectorAll("[data-wa]").forEach(function (link) {
+    if (!orderingOpen) { closeOrderLink(link); return; }
     link.setAttribute("href", waUrl(link.getAttribute("data-wa") || generalText()));
     link.setAttribute("target", "_blank");
     link.setAttribute("rel", "noopener");
@@ -345,10 +366,26 @@
 
   /* رقم الواتساب المعروض في صفحة التواصل */
   document.querySelectorAll("[data-wa-display]").forEach(function (node) {
+    if (!orderingOpen) { node.textContent = "هيتفعّل قريبًا"; return; }
     var d = digits(S.brand.whatsapp);
     var shown = d.indexOf("20") === 0 ? "+20 " + d.slice(2, 5) + " " + d.slice(5, 8) + " " + d.slice(8) : "+" + d;
     node.textContent = shown;
   });
+
+  /* الزر غير مفعّل: ملاحظة قصيرة تحت زر الطلب في كل صفحة */
+  if (!orderingOpen) {
+    document.querySelectorAll("[data-order]").forEach(closeOrderLink);
+    addOrderNote(document.querySelector(".pdp__actions"));
+    addOrderNote(document.querySelector(".hero__cta"));
+    addOrderNote(document.querySelector(".contact__cta"));
+    var barHint = document.querySelector("[data-buybar-size]");
+    if (barHint) barHint.textContent = "الطلب لسه مش مفعّل";
+    /* صفحة مفيهاش زر طلب (زي صفحة البراند): الملاحظة بتتحط في الفوتر */
+    if (!document.querySelector(".wa-note")) {
+      var footWa = document.querySelector(".ftr [data-wa]");
+      if (footWa) addOrderNote(footWa.parentNode);
+    }
+  }
 
   document.querySelectorAll("[data-instagram]").forEach(function (node) {
     node.setAttribute("href", S.brand.instagram);
